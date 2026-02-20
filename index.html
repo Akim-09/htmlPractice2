@@ -4,39 +4,147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>simple html</title>
-</head>
 
     <style>
-       a:link, a:visited {
+        :root{font-family: Arial, Helvetica, sans-serif}
+        a:link, a:visited {
             background-color: green;
             color: white;
-            padding: 15px 25px;
+            padding: 12px 18px;
             text-align: center;
             text-decoration: none;
             display: inline-block;
+            border-radius: 4px;
         }
 
         a:hover, a:active {
             background-color: yellow;
+            color: black;
         }
+
         p{
             border: 2px solid powderblue;
-            padding: 70px;
-            margin:70px
+            padding: 24px;
+            margin:24px auto;
+            max-width: 800px;
+        }
+
+        .site-header{ text-align: center; margin-bottom: 12px }
+        .nav-links{ display: flex; gap: 8px; flex-wrap: wrap; justify-content:center; margin: 10px 0 }
+
+        .container{
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            margin: 12px 0;
+        }
+        .container img{ height:100px; width:100px; object-fit:cover; border-radius:4px }
+
+        body{ background: #f7fafc; color:#222; margin:0; padding:16px }
+        .container-wrap{ max-width:1100px; margin:0 auto }
+        .list{ display: flex; gap: 48px; justify-content: center; align-items: flex-start; margin: 24px }
+        .list section{ max-width:320px }
+        .address{ font-style:normal; margin-top:8px; color:#334; line-height:1.4 }
+
+        /* Table styles */
+        .table-wrapper{ overflow-x:auto; margin: 18px 0; }
+        table.info-table{ width:100%; border-collapse:collapse; min-width:600px; background:white; box-shadow:0 1px 3px rgba(0,0,0,0.06) }
+        table.info-table caption{ caption-side: top; text-align:left; font-weight:700; padding:12px 16px }
+        table.info-table th, table.info-table td{ padding:12px 16px; border-bottom:1px solid #e6eef6; text-align:left }
+        table.info-table th{ background:#0b6b3a; color:white; font-weight:600 }
+        table.info-table tr:nth-child(even) td{ background:#fbfdff }
+        @media (max-width:640px){
+            .list{ flex-direction:column; gap:12px }
+            table.info-table{ min-width:480px }
         }
     </style>
+    </head>
+
     <body>
-        <center>
-        <p>ByteForging Website:</p>
-        <a href="https://www.byteforging.com/technology.service" target="_blank" >Technology Solution</a>
-        <a href="https://www.byteforging.com/team4 " target="_blank">About</a>
-        <a href="https://www.byteforging.com/about" target="_blank">Team</a>
- <h1> This is a 202211092/202211195</h1>
- <p><img src="images/03_gettyimages-495608093_resized.jpg" height="1300px" width="1000px"> alt=""></p><br> 
- <p><img src="images/04_gettyimages-106676854_resized.jpg" height="1300px" width="1000px"> alt=""></p><br>
- <p><img src="images/11_gettyimages-595784261_resized.jpg" height="1300px" width="1000px"></p><br>
- 
-    </center>
-</body>
+        <div class="container-wrap">
+        <header class="site-header">
+            <p>ByteForging Website:</p>
+            <nav class="nav-links">
+                <a href="https://www.byteforging.com/technology-services" target="_blank">Home</a>
+                <a href="https://www.byteforging.com/technology-services" target="_blank">Technology Solution</a>
+                <a href="https://www.byteforging.com/technology-services" target="_blank">About Us</a>
+                <a href="https://www.byteforging.com/about" target="_blank">About</a>
+                <a href="https://www.byteforging.com/about" target="_blank">Team</a>
+            </nav>
+            <h1> This is a 202211092/202211195</h1>
+        </header>
+
+        <div class="container">
+            <img src="images/03_gettyimages-495608093_resized.jpg" alt="Image 1">
+            <img src="images/04_gettyimages-106676854_resized.jpg" alt="Image 2">
+            <img src="images/11_gettyimages-595784261_resized.jpg" alt="Image 3">
+        </div>
+
+        <div class="list">
+            <section>
+                <h2>Our Services</h2>
+                <ol>
+                    <li>Software</li>
+                    <li>IT Support</li>
+                    <li>Cyber Security Consultant</li>
+                </ol>
+                <address class="address">
+                    <strong>Our Address</strong><br>
+                    123 Tech Avenue<br>
+                    KG3295t
+                    Kigali, Rwanda <br>
+                    
+                </address>
+            </section>
+
+            <section>
+                <h2>Our Contact</h2>
+                <ul>
+                    <li>Junior</li>
+                    <li>Senior</li>
+                    <li>Manager</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- New table section -->
+        <div class="table-wrapper">
+            <table class="info-table" aria-describedby="service-table-desc">
+                <caption>Service pricing and availability</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Service</th>
+                        <th scope="col">Cost RWF</th>
+                        <th scope="col">Revenue</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td> Software</td>
+                        <td>200,000</td>
+                        <td>2000,000</td>
+            
+                    </tr>
+                    <tr>
+                        <td>Managed IT Support</td>
+                        <td>100,000</td>
+                        <td>4000,000</td>
+                        
+                    </tr>
+                    <tr>
+                        <td>Cyber Security Consulting</td>
+                        <td>200,000</td>
+                        <td>5000,000</td>
+                        
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer style="text-align:center; color:#556; font-size:14px; margin:28px 0">© ByteForging — Sample page</footer>
+        </div>
+    </body>
 
 </html>
